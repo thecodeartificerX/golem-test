@@ -1,4 +1,18 @@
-node_modules/
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Environment
+.env
+
+# Golem
 .golem/
-test-results/
-playwright-report/
+
+# IDE
+.vscode/
+.idea/

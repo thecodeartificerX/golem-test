@@ -1,44 +1,35 @@
-# Golem Test Case — Weather Dashboard
+# Google Maps Business Scraper
 
 ## What This Is
-A weather dashboard smoke test for [golem-cli](https://github.com/sak1b/golem-cli). Vanilla HTML/CSS/JS app using the Open-Meteo API (no API key needed). Designed to exercise golem's parallel execution, deterministic validation, and Playwright-based integration testing.
+A Python CLI that searches Google Places API for businesses by type and area, then displays the top 10 results in a formatted terminal table.
 
 ## Quick Start
 ```bash
-npm install                       # Install dev dependencies
-npx playwright install chromium   # Install browser for tests
-npx playwright test               # Run integration tests
-npx serve . -l 3456               # Serve locally for manual testing
+uv sync
+uv run python main.py --type "coffee shops" --area "Brooklyn, NY"
 ```
+
+## Prerequisites
+- **Python 3.12+**
+- **uv** — package manager
+- **Google Maps API key** — set in `.env` as `GOOGLE_MAPS_API_KEY`
+
+## Coding Conventions
+- **Package manager:** uv (never pip)
+- **Strict typing** — explicit types everywhere, no `Any`
+- **Always use `encoding="utf-8"`** on file I/O (Windows compat)
+- **Formatter/Linter:** ruff
 
 ## Project Structure
 ```
-index.html              ← Page layout (DOM contract)
-styles.css              ← Styling
-app.js                  ← Application logic (API calls, DOM manipulation)
-tests/
-  weather.spec.js       ← Playwright integration tests
-playwright.config.js    ← Playwright config (serves on localhost:3456)
-docs/
-  spec.md               ← Golem spec file
+main.py           # CLI entry point (argparse)
+places.py         # Google Places API client
+pyproject.toml    # Project config + dependencies
+.env.example      # API key placeholder
+.gitignore
 ```
 
-## DOM Contract
-All elements use fixed IDs/classes defined in `docs/spec.md`. Do not rename or restructure DOM IDs without updating all three files (HTML, CSS, JS) and the Playwright tests.
-
-## APIs Used
-- **Open-Meteo Geocoding:** `https://geocoding-api.open-meteo.com/v1/search` — no API key
-- **Open-Meteo Forecast:** `https://api.open-meteo.com/v1/forecast` — no API key
-- Internet access required for both the app and Playwright tests
-
-## Coding Conventions
-- Vanilla JS only — no frameworks, no build tools
-- IIFE pattern in `app.js` — no global namespace pollution
-- System font stack in CSS
-- All validation uses `rg` (ripgrep), not `grep`
-
-## Testing
-- **Framework:** Playwright with Chromium (headless)
-- **Run:** `npx playwright test --reporter=list`
-- **Server:** Auto-started by Playwright config on `localhost:3456`
-- Tests hit live Open-Meteo API — requires internet
+## Dependencies
+- **httpx** — HTTP client for API calls
+- **rich** — Terminal table display
+- **python-dotenv** — Load .env file
